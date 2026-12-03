@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools & Technologies — Theresa Chua</title>
+<style>
+  :root{--bg:#070708;--card:#141416;--edge:#363034;--red:#ff4237;--muted:#b6b4b6;--text:#f7f7f7}
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+  main{max-width:1140px;margin:auto;padding:clamp(22px,5vw,60px) 24px 80px}
+  h1{font-size:clamp(32px,5vw,56px);line-height:1.1;margin:0 0 12px;letter-spacing:-.035em}
+  h1 span{color:var(--red)} .lead{color:var(--muted);max-width:720px;margin:0 0 28px}
+  .tablist{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 35px}
+  .tab{border:1px solid #4c3535;background:#131112;color:white;border-radius:50px;padding:12px 22px;cursor:pointer;font-size:15px}
+  .tab[aria-selected="true"]{background:var(--red);color:#0a0a0a;box-shadow:0 0 22px #ff423744;border-color:var(--red);font-weight:750}
+  .tab:focus-visible,.tool:focus-visible{outline:3px solid #ffc1ba;outline-offset:3px}
+  [hidden]{display:none!important} .group{margin-bottom:32px}
+  .group h2{font-size:23px;margin:0 0 3px} .subtitle{color:var(--muted);font-size:14px;margin:0 0 15px}
+  .tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+  .tool{background:var(--card);border:1px solid #29292c;border-radius:15px;min-height:130px;padding:20px 10px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:12px;transition:transform .23s ease,border-color .23s ease,box-shadow .23s ease,opacity .23s ease}
+  .tools-grid:has(.tool:hover) .tool:not(:hover){opacity:.5}
+  .tool:hover,.tool:focus-within{transform:translateY(-4px);border-color:var(--red);box-shadow:0 8px 30px #ff423721,0 0 0 1px #ff42371f}
+  .tool-icon{width:49px;height:49px;display:grid;place-items:center}
+  .tool-icon img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+  .tool-icon img.mono{filter:invert(1)}
+  .fallback{display:grid;place-items:center;width:49px;height:49px;border-radius:13px;background:#511c1b;border:1px solid #a13a34;color:#ff766c;font-size:17px;font-weight:800;letter-spacing:-.04em}
+  .tool-label{font-size:14px;font-weight:650;max-width:160px}
+  .notice{border-left:2px solid var(--red);background:#161113;color:#cbc5c4;padding:14px 16px;font-size:14px;border-radius:6px;margin-top:20px}
+  @media(max-width:550px){.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tool{min-height:116px;padding:14px 8px}.tab{flex:1}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><main>
+  <h1>Tools <span>&</span> Technologies</h1>
+  <p class="lead">The technologies I've encountered through my internships and academic projects, separated to reflect where I gained experience.</p>
+  <div role="tablist" aria-label="Tools and Technologies source" class="tablist">
+     <button class="tab" type="button" id="work-tab" role="tab" aria-controls="work" aria-selected="true">Work Experience</button>
+     <button class="tab" type="button" id="school-tab" role="tab" aria-controls="school" aria-selected="false">School Projects</button>
+  </div>
+  <div role="tabpanel" id="work" aria-labelledby="work-tab"></div>
+  <div role="tabpanel" id="school" aria-labelledby="school-tab" hidden></div>
+  <div class="notice">Academic tools are not presented as internship tools. Workflow cards represent activities, not software brands. Unverified vendor tools have deliberately been omitted.</div>
+</main>
+<script>
+const groups = {"work":[{"name":"Accenture — Security Analyst Intern","subtitle":"Professional security workflows (specific proprietary software not confirmed)","items":[{"name":"Vulnerability Assessment","iconKind":"generic","iconUrl":null,"context":"Security assessment and VAPT workflow exposure","fallback":"VA"},{"name":"Penetration Testing Workflows","iconKind":"generic","iconUrl":null,"context":"VAPT-related processes; no specific tool vendor asserted","fallback":"PT"},{"name":"Security Reporting","iconKind":"generic","iconUrl":null,"context":"Security report review and documentation","fallback":"RP"},{"name":"Remediation Follow-up","iconKind":"generic","iconUrl":null,"context":"Tracking and communicating remediation status","fallback":"RF"}]},{"name":"PSA International — IT Infrastructure Intern","subtitle":"Endpoint and infrastructure support","items":[{"name":"Windows Endpoint Support","iconKind":"brand","iconUrl":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows11/windows11-original.svg","context":"Windows workstation support and troubleshooting","fallback":"W"},{"name":"BitLocker","iconKind":"brand","iconUrl":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows11/windows11-original.svg","context":"Windows drive-encryption support","fallback":"BL"},{"name":"DCIM Systems","iconKind":"generic","iconUrl":null,"context":"Data Centre Infrastructure Management systems","fallback":"DC"},{"name":"Security Updates & Patching","iconKind":"generic","iconUrl":null,"context":"Security patches and endpoint updates","fallback":"UP"},{"name":"Network Troubleshooting","iconKind":"generic","iconUrl":null,"context":"Basic physical/network troubleshooting","fallback":"NT"},{"name":"Endpoint Security Support","iconKind":"generic","iconUrl":null,"context":"Vendor unspecified; do not label Microsoft Defender","fallback":"ES"}]}],"school":[{"name":"Cloud & Monitoring","subtitle":"Cloud Architecture & Technologies; cloud security assignments; Kubernetes monitoring","items":[{"name":"Amazon Web Services","iconKind":"brand","iconUrl":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg","context":"AWS school projects and labs","fallback":"AWS"},{"name":"Amazon CloudWatch","iconKind":"generic","iconUrl":null,"context":"CloudWatch dashboards, alarms and metrics","fallback":"CW"},{"name":"Amazon SNS","iconKind":"generic","iconUrl":null,"context":"Event notifications and email alerts","fallback":"SNS"},{"name":"Amazon EC2 / VPC","iconKind":"generic","iconUrl":null,"context":"Virtual infrastructure and cloud networking","fallback":"EC2"},{"name":"AWS CloudTrail","iconKind":"generic","iconUrl":null,"context":"Cloud activity logging","fallback":"CT"},{"name":"Amazon S3 / IAM","iconKind":"generic","iconUrl":null,"context":"Storage and access control","fallback":"S3"},{"name":"Kubernetes","iconKind":"brand","iconUrl":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-original.svg","context":"Cluster workloads and deployments","fallback":"K8S"},{"name":"Prometheus","iconKind":"brand","iconUrl":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prometheus/prometheus-original.svg","context":"Metrics collection and queries","fallback":"P"},{"name":"Grafana","iconKind":"brand","iconUrl":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/grafana/grafana-original.svg","context":"Kubernetes monitoring dashboards","fallback":"G"}]},{"name":"Security Testing & Network Security","subtitle":"Security modules and controlled-lab assignments","items":[{"name":"Splunk","iconKind":"brand","iconUrl":"https://cdn.simpleicons.org/splunk","context":"SIEM logs and attack simulations","fallback":"SP"},{"name":"Kali Linux","iconKind":"brand","iconUrl":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kalilinux/kalilinux-original.svg","context":"Security assessment lab environment","fallback":"KL"},{"name":"Burp Suite","iconKind":"brand","iconUrl":"https://cdn.simpleicons.org/burpsuite","context":"Web application security testing coursework","fallback":"BP"},{"name":"Nmap","iconKind":"generic","iconUrl":null,"context":"Network reconnaissance coursework","fallback":"NM"},{"name":"OWASP Juice Shop","iconKind":"generic","iconUrl":null,"context":"Deliberately vulnerable training application","fallback":"JS"},{"name":"Palo Alto NGFW","iconKind":"brand","iconUrl":"https://cdn.simpleicons.org/paloaltonetworks","context":"App-ID, decryption policies, threat profiles","fallback":"PA"},{"name":"Wireshark","iconKind":"brand","iconUrl":"https://cdn.simpleicons.org/wireshark","context":"TCP/IP traffic-analysis practicals","fallback":"WS"},{"name":"Cisco Packet Tracer","iconKind":"brand","iconUrl":"https://cdn.simpleicons.org/cisco","context":"Routing and VLAN lab activities; Cisco logo represents product family","fallback":"PT"},{"name":"Linux","iconKind":"brand","iconUrl":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg","context":"Networking, servers and security labs","fallback":"LX"}]},{"name":"Development & Collaboration","subtitle":"Programming, Ngee Ann City, and weather-responsive website","items":[{"name":"Python","iconKind":"brand","iconUrl":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg","context":"Programming projects and exercises","fallback":"PY"},{"name":"Flask","iconKind":"brand","iconUrl":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg","context":"Ngee Ann City / school applications","fallback":"FL"},{"name":"HTML5","iconKind":"brand","iconUrl":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg","context":"Web development coursework","fallback":"H5"},{"name":"CSS3","iconKind":"brand","iconUrl":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg","context":"Website styling and layout","fallback":"C3"},{"name":"JavaScript","iconKind":"brand","iconUrl":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg","context":"Client-side scripting","fallback":"JS"},{"name":"React","iconKind":"brand","iconUrl":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg","context":"Weather-responsive website","fallback":"RE"},{"name":"Next.js","iconKind":"brand","iconUrl":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg","context":"Weather-responsive website","fallback":"NX"},{"name":"GitHub","iconKind":"brand","iconUrl":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg","context":"Version control and project repositories","fallback":"GH"},{"name":"Jira","iconKind":"brand","iconUrl":"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jira/jira-original.svg","context":"Scrum / software project tracking","fallback":"JI"}]},{"name":"Digital Forensics & Malware Analysis","subtitle":"Forensic examination and controlled malware-analysis exercises","items":[{"name":"Autopsy","iconKind":"generic","iconUrl":null,"context":"Forensic examination group coursework","fallback":"AU"},{"name":"EnCase","iconKind":"generic","iconUrl":null,"context":"Forensic examination report","fallback":"EN"},{"name":"VirusTotal","iconKind":"brand","iconUrl":"https://cdn.simpleicons.org/virustotal","context":"Malware static-analysis exercise","fallback":"VT"},{"name":"Process Monitor","iconKind":"generic","iconUrl":null,"context":"Malware dynamic-analysis coursework","fallback":"PM"},{"name":"IDA","iconKind":"generic","iconUrl":null,"context":"Static/reverse engineering analysis in a team report","fallback":"IDA"}]}]};
+function createTool(t){
+  const item=document.createElement('div'); item.className='tool'; item.title=t.context||t.name;
+  const icon=document.createElement('div'); icon.className='tool-icon';
+  const fallback=document.createElement('span'); fallback.className='fallback';fallback.textContent=t.fallback||'?';
+  if(t.iconKind==='brand'&&t.iconUrl){
+    const img=document.createElement('img');img.loading='lazy';img.alt='';img.src=t.iconUrl;
+    if(['Flask','GitHub','Next.js','Splunk'].includes(t.name))img.className='mono';
+    img.onerror=()=>{img.remove();icon.appendChild(fallback)};
+    icon.appendChild(img);
+  }else{icon.appendChild(fallback)}
+  const label=document.createElement('div');label.className='tool-label'; label.textContent=t.name;
+  item.append(icon,label);return item;
+}
+for(const [target,groupData] of Object.entries(groups)){
+ const el=document.getElementById(target);
+ for(const group of groupData){
+  const s=document.createElement('section'); s.className='group';
+  const h=document.createElement('h2');h.textContent=group.name;
+  const p=document.createElement('p');p.className='subtitle';p.textContent=group.subtitle;
+  const grid=document.createElement('div');grid.className='tools-grid';
+  for(const t of group.items)grid.appendChild(createTool(t));
+  s.append(h,p,grid);el.appendChild(s);
+ }
+}
+const tabs=[document.getElementById('work-tab'),document.getElementById('school-tab')];
+function activate(which){
+ for(const t of tabs){const active=t.id===which+'-tab';t.setAttribute('aria-selected',String(active));document.getElementById(t.getAttribute('aria-controls')).hidden=!active}
+}
+tabs.forEach((t,i)=>{
+ t.addEventListener('click',()=>activate(t.getAttribute('aria-controls')));
+ t.addEventListener('keydown',e=>{
+  if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+   e.preventDefault();const idx=e.key==='Home'?0:e.key==='End'?tabs.length-1:e.key==='ArrowRight'?(i+1)%tabs.length:(i+tabs.length-1)%tabs.length;
+   tabs[idx].focus();activate(tabs[idx].getAttribute('aria-controls'));
+  }
+ })
+});
+</script>
+</body></html>

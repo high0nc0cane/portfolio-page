@@ -1,6 +1,6 @@
 ﻿# Theresa Chua — University Application Portfolio
 
-A responsive, black-and-red academic portfolio built with HTML, CSS and vanilla JavaScript. No build, backend, API keys or paid services required. Designed for GitHub Pages.
+A responsive academic portfolio built with HTML, CSS and vanilla JavaScript. Its warm orange-and-rose palette, bold dark outlines and card-based layouts are adapted from the visual reference while keeping the content and assets specific to Theresa. No build, backend, API keys or paid services required. Designed for GitHub Pages.
 
 ## Run in VS Code
 
@@ -20,7 +20,7 @@ You can also open `index.html` directly in a modern browser. Google Fonts is opt
 - `assets/icons/`: original initials favicon.
 - `assets/certificates/`: place sanitised credential images here.
 
-The seven reference screenshots were not attached in the available conversation. The design follows the supplied black/red visual brief.
+The design follows the supplied portfolio reference and uses original styling, illustrations and personal content.
 
 ## Customise content
 

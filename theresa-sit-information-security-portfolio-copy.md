@@ -2,7 +2,7 @@
 
 **Purpose:** Portfolio tailored to Singapore Institute of Technology (SIT), Information and Communications Technology (Information Security).  
 **Status:** Proposed first-person copy. Review personal reflections and confirm project-specific details before publishing.  
-**Style:** Preserve the existing black-and-red portfolio design. Use short summaries on cards and longer explanations in the project detail pop-ups.
+**Style:** Use the warm orange-and-rose palette, bold dark outlines and responsive card layouts adapted from the portfolio reference. Keep short summaries on cards and longer explanations in the project detail pop-ups.
 
 ## Home / Hero
 **Eyebrow:** CYBERSECURITY • CLOUD SECURITY • NETWORKING  

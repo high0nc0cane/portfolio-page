@@ -1,6 +1,6 @@
 # Ready-to-publish portfolio copy — Theresa Chua
 
-Use this copy to populate the user's **existing** website. Keep the existing black-and-red styling, animations, sections, and working interactions. These paragraphs are proposed first-person copy grounded in the supplied history, certificates and past project descriptions; the owner should review them before publishing.
+Use this copy to populate the user's **existing** website. Keep its warm orange-and-rose styling, animations, sections, and working interactions. These paragraphs are proposed first-person copy grounded in the supplied history, certificates and past project descriptions; the owner should review them before publishing.
 
 ## Home
 **Eyebrow:** CYBERSECURITY · CLOUD SECURITY · NETWORKING
